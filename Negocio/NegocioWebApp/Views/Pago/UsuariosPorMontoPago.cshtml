@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Negocio.LogicaAplicacion.DTOs.PagoDTO>
+
+@{
+    ViewData["Title"] = "UsuariosPorMontoPago";
+}
+
+<h1>UsuariosPorMontoPago</h1>
+
+<form asp-action="UsuariosPorMontoPago">
+    <label for="montoPago" style="font-weight: 600;">Ingrese un monto</label>
+    <input type="number" name="montoPago"
+           style="width: 120px; padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px;" />
+    <input type="submit" value="Buscar"
+           style="background: #007bff; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;" />
+ </form>
+<p class="alert-danger">@ViewBag.Error</p>
+@if (Model != null && Model.Count() > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Usuario)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.MontoPago)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @($"{item.Usuario.NombreCompleto.Nombre} {item.Usuario.NombreCompleto.Apellido}")
+                    </td>
+                    <td>
+                        $ @item.MontoPago
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    }
+

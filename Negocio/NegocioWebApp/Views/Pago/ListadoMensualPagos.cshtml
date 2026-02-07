@@ -1,0 +1,98 @@
+﻿@model IEnumerable<Negocio.LogicaAplicacion.DTOs.PagoDTO>
+
+@{
+    ViewData["Title"] = "ListadoMensualPagos";
+}
+
+<h1>ListadoMensualPagos</h1>
+
+<form asp-action="ListadoMensualPagos">
+
+    <label for="mes" style="font-weight: 600;">Mes</label>
+    <input type="number" name="mes" placeholder="Ej: 10"
+           style="width: 100px; padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px;" />
+
+    <label for="anio" style="font-weight: 600;">Año</label>
+    <input type="number" name="anio" placeholder="Ej: 2025"
+           style="width: 120px; padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px;" />
+
+    <input type="submit" value="Buscar"
+           style="background: #007bff; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;" />
+</form>
+
+<p class="alert-danger">@ViewBag.Error</p>
+@if(Model != null && Model.Count() > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Id)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.MetodoPago)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TipoGasto)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Usuario)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Descripcion)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.MontoPago)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Discriminator)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaDesde)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaHasta)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaPago)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.NroRecibo)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                    <td>@Html.DisplayFor(modelItem => item.MetodoPago)</td>
+                    <td>@Html.DisplayFor(modelItem => item.TipoGasto.Nombre)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Usuario.NombreCompleto.Nombre)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
+                    <td>@Html.DisplayFor(modelItem => item.MontoPago)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Discriminator)</td>
+
+                    @if (item.Discriminator == "Recurrente")
+                    {
+                        <td>@item.FechaDesde.ToString("dd/MM/yyyy")</td>
+                        <td>@item.FechaHasta.ToString("dd/MM/yyyy")</td>
+                        <td>-</td>
+                        <td>-</td>
+                    }
+                    else if (item.Discriminator == "Unico")
+                    {
+                        <td>-</td>
+                        <td>-</td>
+                        <td>@item.FechaPago.ToString("dd/MM/yyyy")</td>
+                        <td>@Html.DisplayFor(modelItem => item.NroRecibo)</td>
+                    }
+
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+}
